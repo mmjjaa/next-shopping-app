@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 interface CategoryShortcutsProps {
   categories: string[];
   activeCategory?: string;
@@ -10,7 +12,7 @@ export function CategoryShortcuts({
   return (
     <section>
       <div className="flex gap-2 flex-wrap">
-        <a
+        <Link
           href="/"
           className={`px-5 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${
             !activeCategory
@@ -19,10 +21,10 @@ export function CategoryShortcuts({
           }`}
         >
           전체
-        </a>
+        </Link>
 
         {categories.map((cat) => (
-          <a
+          <Link
             key={cat}
             href={`/?category=${encodeURIComponent(cat)}`}
             className={`px-5 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${
@@ -32,7 +34,7 @@ export function CategoryShortcuts({
             }`}
           >
             {cat}
-          </a>
+          </Link>
         ))}
       </div>
     </section>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { HeroBanner } from "@/components/home/HeroBanner";
@@ -60,7 +61,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           <h2 className="text-xl font-bold text-gray-900">
             {search ? (
               <>
-                <span className="text-green-600">"{search}"</span> 검색 결과
+                <span className="text-green-600">&ldquo;{search}&rdquo;</span> 검색 결과
                 <span className="ml-2 text-sm font-normal text-gray-400">
                   {products.length}개
                 </span>
@@ -83,12 +84,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           </h2>
 
           {(category || search) && (
-            <a
+            <Link
               href="/"
               className="text-xs text-gray-400 hover:text-gray-600 border border-gray-200 px-3 py-1.5 rounded-full hover:border-gray-400 transition-colors"
             >
               ✕ 필터 초기화
-            </a>
+            </Link>
           )}
         </div>
 
