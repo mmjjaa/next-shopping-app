@@ -11,14 +11,13 @@ export async function Header() {
   return (
     <header className="border-b bg-white sticky top-0 z-50 shadow-sm">
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center gap-4">
-
         {/* 로고 */}
         <Link
           href="/"
           className="text-lg font-extrabold shrink-0 flex items-center gap-1.5"
         >
           <span className="text-green-600">🌿</span>
-          <span className="text-green-700 hidden sm:inline">ShopApp</span>
+          <span className="text-green-700 hidden sm:inline">ShopApp2</span>
         </Link>
 
         {/* 검색창 */}
@@ -26,14 +25,15 @@ export async function Header() {
 
         {/* 우측 아이콘 영역 */}
         <nav className="flex items-center gap-1 shrink-0">
-
           {/* 카테고리 */}
           <Link
             href="/products"
             className="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-lg hover:bg-green-50 transition-colors"
           >
             <LayoutGrid className="w-5 h-5 text-gray-500" />
-            <span className="text-[10px] text-gray-400 hidden sm:block">카테고리</span>
+            <span className="text-[10px] text-gray-400 hidden sm:block">
+              카테고리
+            </span>
           </Link>
 
           {/* 마이쇼핑 / 로그인 */}
@@ -53,14 +53,18 @@ export async function Header() {
               className="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-lg hover:bg-green-50 transition-colors"
             >
               <User className="w-5 h-5 text-gray-500" />
-              <span className="text-[10px] text-gray-400 hidden sm:block">로그인</span>
+              <span className="text-[10px] text-gray-400 hidden sm:block">
+                로그인
+              </span>
             </Link>
           )}
 
           {/* 장바구니 */}
           <div className="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-lg hover:bg-green-50 transition-colors">
             <CartBadge userId={session?.user?.id} />
-            <span className="text-[10px] text-gray-400 hidden sm:block">장바구니</span>
+            <span className="text-[10px] text-gray-400 hidden sm:block">
+              장바구니
+            </span>
           </div>
 
           {/* 관리자 */}
